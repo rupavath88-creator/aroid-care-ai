@@ -4,6 +4,10 @@ const cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"GE
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{...cors,"Content-Type":"application/json"}});
 export default {async fetch(req,env){
  const u=new URL(req.url);if(req.method==="OPTIONS")return new Response(null,{headers:cors});
+ if(u.pathname==="/api/check-config")return json({
+  geminiKeyConfigured:Boolean(env.GEMINI_API_KEY),
+  model:env.GEMINI_MODEL||"not set"
+});
  if(u.pathname==="/api/readings"&&req.method==="GET")return json(latest);
  if(u.pathname==="/api/readings"&&req.method==="POST"){
   try{const d=await req.json();for(const k of ["temperature","humidity","soil"])if(typeof d[k]!=="number"||!Number.isFinite(d[k]))return json({error:`Invalid ${k}; expected a number`},400);
