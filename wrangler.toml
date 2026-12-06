@@ -1,5 +1,5 @@
 
-name = "aroid-care-api"
+name = "aroid-care-ai"
 main = "worker.js"
 compatibility_date = "2026-12-01"
 
